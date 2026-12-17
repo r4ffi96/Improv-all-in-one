@@ -10,6 +10,8 @@ import { getStrings } from './labels.js';
 import { fullById } from '../data/library.js';
 import { TS_MODERATOR_ESSENTIALS } from '../data/theatresports.js';
 import forgeData from '../data/format-forge-steps.json';
+import { CURRICULUM } from '../data/curriculum.js';
+import { curriculumStats, plannedSessions, sessionsOf, swissDate } from '../lib/curriculum.js';
 
 const SESSION_ADJUSTMENTS = [
   'Running late: cut a variation round before you cut a debrief. The debrief is where the transfer happens.',
@@ -455,5 +457,56 @@ export function buildTheatresportsPlan(plan, dateISO = null) {
     blocks,
     lang: 'de',
     fileBase: 'theatersport-showplan',
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Topics to Fail At                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The group's curriculum as a print document: what is planned next, then
+ * every category with one row per played session (oldest first) and one
+ * "open" row for topics not played yet.
+ */
+export function buildTopicsReport(curriculum, dateISO = null) {
+  const stats = curriculumStats(curriculum);
+  const blocks = [];
+
+  const planned = plannedSessions(curriculum);
+  if (planned.length) {
+    blocks.push(B.section('Coming up'));
+    blocks.push(B.table(
+      ['Topic', 'Category', 'Trainer', 'Focus'],
+      planned.map((s) => [s.topic, s.category, s.trainer || '', s.focus || '']),
+    ));
+  }
+
+  CURRICULUM.forEach((c) => {
+    const st = stats.perCategory[c.id];
+    blocks.push(B.section(c.name, `${st.played}/${st.total}`));
+    const rows = [];
+    c.topics.forEach((t) => {
+      const done = sessionsOf(curriculum, t.id)
+        .filter((s) => s.done)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      if (!done.length) {
+        rows.push([t.name, 'open', '', '']);
+        return;
+      }
+      done.forEach((s, i) => {
+        rows.push([i === 0 ? t.name : '', swissDate(s.date), s.trainer, s.focus]);
+      });
+    });
+    blocks.push(B.table(['Topic', 'Played', 'Trainer', 'Focus'], rows));
+  });
+
+  return buildDocument({
+    title: 'Topics to Fail At',
+    subtitle: `${stats.played} of ${stats.total} topics played`,
+    meta: [{ label: 'Date', value: prettyDate(dateISO || new Date().toISOString()) }],
+    blocks,
+    lang: 'en',
+    fileBase: 'topics-to-fail-at',
   });
 }

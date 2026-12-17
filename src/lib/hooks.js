@@ -6,6 +6,7 @@ export const TABS = [
   { id: 'formats', label: 'Formats', title: 'Format Library' },
   { id: 'archive', label: 'Archive', title: 'Session Archive' },
   { id: 'forge', label: 'Forge', title: 'Format Forge' },
+  { id: 'topics', label: 'Topics', title: 'Topics to Fail At' },
   { id: 'glossary', label: 'Glossary', title: 'Terminology Glossary' },
 ];
 

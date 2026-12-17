@@ -9,6 +9,7 @@
 
 import { PRESET_SESSIONS } from '../data/preset-sessions.js';
 import { defaultSync } from './sync.js';
+import { defaultCurriculum, normalizeCurriculum } from './curriculum.js';
 
 export const STORAGE_KEY = 'improv-all-in-one:v1';
 export const SCHEMA_VERSION = 1;
@@ -26,6 +27,7 @@ export function defaultState() {
     builder: null,
     forge: null,
     theatresports: null,   // last generated Theatresports evening plan
+    curriculum: defaultCurriculum(), // Topics to Fail At: sessions per topic
     suggestions: {
       activeCategories: null, // null = pick a sensible default on first run
       current: {},            // categoryId -> currently shown suggestion
@@ -95,6 +97,7 @@ export function migrate(input) {
       formats: Array.isArray(input.favourites?.formats) ? input.favourites.formats : [],
     },
     suggestions: { ...base.suggestions, ...(input.suggestions || {}) },
+    curriculum: normalizeCurriculum(input.curriculum),
   };
 }
 

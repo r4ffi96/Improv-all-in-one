@@ -4,7 +4,7 @@ A mobile-first improv coaching toolkit: design training sessions, generate scene
 suggestions, run a Format Forge day, and keep a library of formats, past sessions
 and terminology. Everything runs client-side; there is no backend and no account.
 
-## The six tabs
+## The seven tabs
 
 | Tab | What it does |
 | --- | --- |
@@ -13,6 +13,7 @@ and terminology. Everything runs client-side; there is no backend and no account
 | **Formats** | 32 whole-show structures, starrable and filterable to favourites, (Harold, BIG.BANG.IMPRO, Emotion Experiment, Theatresports, Gorilla Theatre, Micetro, Soap Series, Armando, Montage, La Ronde, Deconstruction, Invocation and more) with their stage breakdowns. The Theatresports entry has a bespoke **evening generator** (see below). |
 | **Archive** | Saved sessions and Format Forge days, filterable and sortable, each re-exportable, duplicable into the builder, and debriefable (debriefs are stored as a list, so a session can be run more than once). Three written-up sessions ship with the app and are seeded here on first run. |
 | **Format Forge** | Live facilitation tool for the nine-step format development method: stepper, per-step timer, live notes, the on-the-fly adjustment reference, a format card, and a worksheet export. |
+| **Topics to Fail At** | The group's curriculum: 59 topics in 15 collapsible categories, ordered beginner to advanced. Each topic holds one or more sessions with a tick box, the date played (filled in with today's date when ticked, editable), a trainer and a focus. A trainer or focus without a tick marks the topic as planned. **Play again** adds another session under the same topic. Exports a PDF with the planned sessions first, then every category. Topic ids in `src/data/curriculum.js` are stable; names can be changed. |
 | **Glossary** | 130 entries in four groups: Terms, Improvisers, Books and Philosophy. Search covers every definition, related terms cross-link, and each entry has a copy button. |
 
 ## Generated documents

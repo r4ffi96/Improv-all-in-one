@@ -78,7 +78,7 @@ a { color: var(--accent); }
   bottom: 0;
   z-index: 40;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 2px;
   padding: 6px 4px calc(env(safe-area-inset-bottom) + 6px);
   background: var(--surface);
@@ -656,3 +656,50 @@ input[type='search']::-webkit-search-decoration { -webkit-appearance: none; appe
   font-style: italic; font-weight: 700; font-family: Georgia, 'Times New Roman', serif;
   font-size: 16px; line-height: 1;
 }
+
+/* ---------- Topics to Fail At ---------- */
+
+.tabnum { font-variant-numeric: tabular-nums; }
+.topic-mini { width: 46px; flex: none; }
+.topic-mini .meter { margin: 0; }
+.topic-card {
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+.topic-card--played { box-shadow: inset 3px 0 0 var(--good); }
+.topic-card--planned { box-shadow: inset 3px 0 0 var(--gold); }
+.topic-sess {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-sm);
+  padding: 8px 10px 10px;
+}
+.topic-sess.is-done { background: var(--good-soft); border-color: transparent; }
+.topic-sess.is-done .pick__box.is-on { background: var(--good); border-color: var(--good); }
+.topic-sess__check { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.topic-sess__date {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.topic-sess__rm { margin-left: auto; width: 34px; min-height: 34px; color: var(--text-faint); }
+.topic-sess__rm svg { width: 16px; height: 16px; }
+.topic-sess__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+@media (max-width: 420px) { .topic-sess__fields { grid-template-columns: 1fr; } }
+.topic-fld { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.topic-fld > span {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.topic-fld .input { min-height: 40px; padding: 8px 10px; font-size: 16px; }
+.topic-again { margin-top: 10px; }

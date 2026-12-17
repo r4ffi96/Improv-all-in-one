@@ -3,7 +3,7 @@ import { useHashRoute, TABS } from './lib/hooks.js';
 import { useApp } from './context/AppContext.jsx';
 import SettingsSheet from './components/SettingsSheet.jsx';
 import {
-  IconAnvil, IconArchive, IconBook, IconBuilder, IconDice, IconGear, IconLayers,
+  IconAnvil, IconArchive, IconBook, IconBuilder, IconChecklist, IconDice, IconGear, IconLayers,
 } from './components/Icons.jsx';
 
 import SessionBuilder from './tabs/SessionBuilder.jsx';
@@ -12,6 +12,7 @@ import Formats from './tabs/Formats.jsx';
 import Archive from './tabs/Archive.jsx';
 import FormatForge from './tabs/FormatForge.jsx';
 import Glossary from './tabs/Glossary.jsx';
+import Topics from './tabs/Topics.jsx';
 
 const TAB_ICONS = {
   builder: IconBuilder,
@@ -19,6 +20,7 @@ const TAB_ICONS = {
   formats: IconLayers,
   archive: IconArchive,
   forge: IconAnvil,
+  topics: IconChecklist,
   glossary: IconBook,
 };
 
@@ -28,6 +30,7 @@ const TAB_VIEWS = {
   formats: Formats,
   archive: Archive,
   forge: FormatForge,
+  topics: Topics,
   glossary: Glossary,
 };
 
